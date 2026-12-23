@@ -110,8 +110,7 @@ public final class Async extends Verifier {
                     return Optional.of(new AssertionError(e));
                 }
             })
-            .filter(Optional::isPresent)
-            .map(Optional::get)
+            .flatMap(Optional::stream)
             .collect(Collectors.toList());
         executor.shutdown();
         MultipleFailureException.assertEmpty(errors);

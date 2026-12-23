@@ -82,7 +82,7 @@ final class SinkSubscriber<Send> extends Subscriber<SinkOperation<Send>> {
                 })
                 .observeOn(Rx.compute())
                 .subscribe(exception -> {
-                    if (!exception.isPresent()) {
+                    if (exception.isEmpty()) {
                         op.onCompleted();
                     } else {
                         op.onError(exception.get());
